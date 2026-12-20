@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #233a2e;
+  --mute: #5b6f62;
+  --paper: #fffaf0;
+  --paper-2: #f6efdf;
+  --red: #d9574a;
+  --red-dark: #a8402f;
+  --green: #4f8f55;
+  --gold: #f2b84b;
+  --glass: rgba(255, 250, 240, 0.72);
+  --font-title: 'Kaisei Decol', 'Zen Maru Gothic', serif;
+  --font-display: 'Zen Maru Gothic', Nunito, sans-serif;
+  --font-body: Nunito, system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* tekstur kertas untuk efek lukisan */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #2f7fd0;
+  color: var(--ink);
+  font: 16px/1.5 var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Tombol bulat */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--red-dark), 0 12px 24px rgba(168, 64, 47, 0.25);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--red-dark);
+}
+.btn--soft {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 #dcd2bd, 0 10px 20px rgba(60, 50, 30, 0.08);
+}
+.btn--soft:active {
+  box-shadow: 0 1px 0 #dcd2bd;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--mute);
+  box-shadow: none;
+}
+.btn svg {
+  font-size: 1.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+.sign-bubble {
+  position: absolute;
+  left: 50%;
+  top: calc(64px + var(--safe-top));
+  width: min(calc(100% - 28px), 440px);
+  padding: 14px 20px 16px;
+  border-radius: 20px;
+  background: var(--paper) var(--grain);
+  color: var(--ink);
+  text-align: center;
+  font-size: 15.5px;
+  box-shadow: 0 14px 40px rgba(20, 40, 60, 0.25), inset 0 0 0 1px rgba(160, 130, 80, 0.18);
+  opacity: 0;
+  transform: translate(-50%, -14px) rotate(-1deg) scale(0.96);
+  transition: 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+.sign-bubble.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(0) scale(1);
+}
+.sign-bubble__title {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-title);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* HP lanskap: ringkas agar tidak menutupi karakter */
+@media (max-height: 480px) {
+  .sign-bubble {
+    top: calc(58px + var(--safe-top));
+    width: min(calc(100% - 28px), 400px);
+    padding: 8px 16px 10px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .sign-bubble__title {
+    font-size: 17px;
+  }
+}

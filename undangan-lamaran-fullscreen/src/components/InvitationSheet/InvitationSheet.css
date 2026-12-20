@@ -1,0 +1,238 @@
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(40, 30, 50, 0.45), rgba(40, 30, 50, 0.08));
+  animation: sheet-fade 0.5s ease-out;
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 22px calc(22px + var(--safe-bottom));
+  border-radius: 30px 30px 0 0;
+  background: var(--paper) var(--grain);
+  box-shadow: 0 -20px 60px rgba(20, 20, 40, 0.3);
+  text-align: center;
+  animation: sheet-up 0.7s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.sheet__handle {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto 14px;
+  border-radius: 5px;
+  background: rgba(35, 58, 46, 0.18);
+}
+.sheet__tag {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--green);
+}
+.sheet__names {
+  margin: 8px 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(28px, 8vw, 38px);
+  line-height: 1.12;
+}
+.sheet__amp {
+  font-size: 0.7em;
+  color: var(--red);
+}
+.sheet__sub {
+  margin: 0 0 16px;
+  color: var(--mute);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.countdown__cell {
+  padding: 10px 4px 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(160, 130, 80, 0.15);
+}
+.countdown__cell strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 7vw, 30px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.countdown__cell span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+}
+.countdown__done {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--red);
+}
+
+.sheet__details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.sheet__details li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+.sheet__details small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+}
+.sheet__details strong {
+  font-size: 16px;
+}
+.sheet__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--red);
+  font-size: 19px;
+}
+.sheet__gifts {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: var(--mute);
+}
+
+.sheet__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.sheet__primary,
+.sheet__replay {
+  grid-column: 1 / -1;
+}
+.sheet__actions .btn {
+  padding: 12px 14px;
+}
+
+/* Layar besar: kartu di tengah */
+@media (min-width: 700px) and (min-height: 640px) {
+  .sheet-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .sheet {
+    border-radius: 30px;
+    padding: 26px 30px 24px;
+  }
+  .sheet__handle {
+    display: none;
+  }
+}
+
+/* HP lanskap: dua kolom agar muat tanpa banyak menggulir */
+@media (max-height: 480px) and (orientation: landscape) {
+  .sheet-backdrop {
+    align-items: flex-end;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 0 22px;
+    max-width: 820px;
+    max-height: calc(100dvh - 64px - var(--safe-top));
+    padding: 10px 22px calc(14px + var(--safe-bottom));
+  }
+  .sheet__handle {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+  .sheet__names {
+    font-size: 28px;
+  }
+  .sheet__sub {
+    margin-bottom: 10px;
+  }
+  .countdown {
+    margin: 0;
+  }
+  .countdown__cell strong {
+    font-size: 22px;
+  }
+  .sheet__details {
+    gap: 6px;
+  }
+  .sheet__details li {
+    padding: 5px 12px;
+  }
+  .sheet__details strong {
+    font-size: 14.5px;
+  }
+  .sheet__icon {
+    width: 32px;
+    height: 32px;
+  }
+  .sheet__gifts {
+    margin-top: 6px;
+  }
+  .sheet__gifts {
+    font-size: 13px;
+  }
+  .sheet__actions {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .sheet__primary {
+    grid-column: auto;
+  }
+  .sheet__actions .btn {
+    min-height: 42px;
+    padding: 6px 10px;
+    font-size: 14.5px;
+  }
+  .sheet__actions .sheet__replay {
+    min-height: 32px;
+  }
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}

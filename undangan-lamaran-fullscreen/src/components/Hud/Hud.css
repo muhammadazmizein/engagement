@@ -1,0 +1,107 @@
+.hud {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  left: calc(10px + var(--safe-left));
+  right: calc(10px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  animation: hud-in 0.6s ease-out;
+}
+.hud__glass {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 6px 18px rgba(20, 40, 60, 0.15);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+.hud__gifts svg {
+  font-size: 19px;
+  color: var(--red);
+}
+.hud__gifts b {
+  font-size: 17px;
+}
+.hud__journey {
+  flex: 1;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.hud__journey > svg {
+  flex: none;
+  font-size: 19px;
+  color: var(--red);
+}
+.hud__path {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, rgba(35, 58, 46, 0.22) 0 6px, transparent 6px 11px);
+}
+.hud__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8fd16f, var(--gold));
+}
+.hud__walker {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #ffe27a;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.hud__actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.hud--minimal .hud__gifts,
+.hud--minimal .hud__journey {
+  visibility: hidden;
+}
+.hud__icon {
+  justify-content: center;
+  width: 42px;
+  padding: 0;
+  font-size: 19px;
+  pointer-events: auto;
+}
+.hud__icon:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 420px) {
+  .hud__glass {
+    height: 38px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+  .hud__icon {
+    width: 38px;
+    padding: 0;
+  }
+}
+
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
