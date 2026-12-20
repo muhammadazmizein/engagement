@@ -7,7 +7,15 @@ import './InvitationSheet.css';
 const DETAILS = [
   { Icon: CalendarIcon, label: 'Hari & tanggal', value: INVITATION.day },
   { Icon: ClockIcon, label: 'Waktu', value: INVITATION.time },
-  { Icon: PinIcon, label: INVITATION.place, value: INVITATION.address },
+  {
+    Icon: PinIcon,
+    label: INVITATION.place,
+    value: INVITATION.addressLines.map((line) => (
+      <span key={line} className="sheet__line">
+        {line.replaceAll('-', '\u2011') /* tanda hubung yang tidak memutus baris */}
+      </span>
+    )),
+  },
 ];
 
 function giftText(count, total) {

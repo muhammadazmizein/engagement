@@ -51,9 +51,12 @@ src/
     └── Icons/                  # ikon SVG
 ```
 
-## Catatan layar penuh
+## Catatan layar penuh & HP
 
-- Halaman selalu memenuhi layar (`100dvh`, aman untuk poni/notch HP).
-- Di Android, menekan "Mulai perjalanan" otomatis masuk mode layar penuh.
-- iPhone tidak mengizinkan mode layar penuh untuk halaman web; tampilannya tetap penuh di dalam
-  Safari, dan benar-benar penuh jika dibuka lewat "Tambahkan ke Layar Utama".
+- Halaman selalu memenuhi layar yang terlihat (tinggi diukur langsung dari browser, aman untuk
+  poni/notch dan toolbar browser di bawah).
+- Mode layar penuh hanya lewat tombol ⛶ di kanan atas (Android & desktop). iPhone tidak
+  mendukungnya untuk halaman web; tampilan benar-benar penuh jika dibuka lewat
+  "Tambahkan ke Layar Utama".
+- Pojok kanan bawah sengaja dikosongkan untuk badge "Powered by Netlify" (paket gratis).
+  Ukurannya diatur lewat `--badge-space` di `src/styles/global.css`; set ke `0px` jika badge tidak ada.

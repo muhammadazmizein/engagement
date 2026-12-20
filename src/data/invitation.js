@@ -2,6 +2,9 @@
  * DATA UNDANGAN.
  * Semua komponen dan game membaca dari sini.
  */
+/** Alamat per baris agar rapi di layar HP. */
+const ADDRESS_LINES = ['Taman Raya Rajeg', 'Blok C-06/30, RT 003/RW 005', 'Mekarsari, Rajeg', 'Kabupaten Tangerang, Banten'];
+
 export const INVITATION = {
   groom: 'Azmi',
   bride: 'Gina',
@@ -12,7 +15,8 @@ export const INVITATION = {
   dateISO: '2027-01-31T09:00:00+07:00',
   durationHours: 4, // untuk "Simpan ke kalender"
   place: 'Kediaman Keluarga Gina',
-  address: 'Taman Raya Rajeg Blok C-06/30, RT 003/RW 005, Mekarsari, Rajeg, Kabupaten Tangerang, Banten',
+  addressLines: ADDRESS_LINES,
+  address: ADDRESS_LINES.join(', '),
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-6.1261274%2C106.5336688', // titik lokasi acara
 };
 

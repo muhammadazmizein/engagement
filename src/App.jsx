@@ -6,18 +6,13 @@ import InvitationSheet from './components/InvitationSheet/InvitationSheet';
 import TouchControls from './components/TouchControls/TouchControls';
 import { useGame } from './hooks/useGame';
 import { useFullscreen } from './hooks/useFullscreen';
+import { useViewportHeight } from './hooks/useViewportHeight';
 import { TOTAL_GIFTS } from './game/constants';
-
-const isTouch = () => window.matchMedia?.('(pointer: coarse)').matches;
 
 export default function App() {
   const game = useGame();
   const fullscreen = useFullscreen();
-
-  const start = () => {
-    if (fullscreen.supported && isTouch()) fullscreen.enter();
-    game.start();
-  };
+  useViewportHeight();
 
   return (
     <GameStage canvasRef={game.canvasRef}>
@@ -34,7 +29,7 @@ export default function App() {
       )}
       <SignBubble sign={game.sign} />
       {game.status === 'playing' && <TouchControls controls={game.controls} />}
-      {game.status === 'intro' && <TitleScreen onStart={start} />}
+      {game.status === 'intro' && <TitleScreen onStart={game.start} />}
       {game.status === 'finished' && (
         <InvitationSheet giftCount={game.giftCount} totalGifts={TOTAL_GIFTS} onReplay={game.restart} />
       )}

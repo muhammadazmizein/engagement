@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: calc(8vh + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+  padding: calc(8vh + var(--safe-top)) 20px calc(16px + var(--safe-bottom) + var(--badge-space));
   text-align: center;
   background:
     radial-gradient(ellipse 70% 40% at 50% 30%, rgba(255, 250, 240, 0.7), rgba(255, 250, 240, 0) 70%),
@@ -83,7 +83,7 @@
 @media (max-height: 480px) {
   .title {
     padding-top: calc(16px + var(--safe-top));
-    padding-bottom: calc(14px + var(--safe-bottom));
+    padding-bottom: calc(8px + var(--safe-bottom) + var(--badge-space));
   }
   .title__names {
     font-size: clamp(40px, 12vh, 72px);
