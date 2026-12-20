@@ -10,9 +10,9 @@ export const INVITATION = {
   bride: 'Gina',
   groomFullName: 'Muhammad Azmi Zein',
   brideFullName: 'Gina Saskia Mouriska',
-  day: 'Minggu, 31 Januari 2027',
+  day: 'Sabtu, 30 Januari 2027',
   time: '09.00 – 13.00 WIB',
-  dateISO: '2027-01-31T09:00:00+07:00',
+  dateISO: '2027-01-30T09:00:00+07:00',
   durationHours: 4, // untuk "Simpan ke kalender"
   place: 'Kediaman Keluarga Gina',
   addressLines: ADDRESS_LINES,
