@@ -2,12 +2,24 @@ const MELODY = [659, 0, 784, 659, 587, 0, 523, 587, 659, 0, 784, 880, 784, 0, 65
 const BASS = [262, 196, 220, 175];
 const STEP_MS = 230;
 
-/** Efek suara & musik latar sederhana berbasis Web Audio (tanpa file audio). */
+/**
+ * Efek suara (Web Audio) + musik latar.
+ * Musik latar memutar file lagu (`musicUrl`) jika ada; jika gagal dimuat,
+ * kembali ke melodi bawaan yang dibuat dengan Web Audio.
+ */
 export class AudioPlayer {
   ctx = null;
   musicOn = true;
   timer = null;
   step = 0;
+  song = null;
+  songFailed = false;
+
+  constructor(musicUrl) {
+    this.musicUrl = musicUrl;
+    this.handleVisibility = this.handleVisibility.bind(this);
+    document.addEventListener('visibilitychange', this.handleVisibility);
+  }
 
   /** Harus dipanggil dari interaksi pengguna (klik) agar browser mengizinkan audio. */
   init() {
@@ -55,9 +67,36 @@ export class AudioPlayer {
   }
 
   startMusic() {
+    if (this.musicUrl && !this.songFailed) this.playSong();
+    else this.startSynth();
+  }
+
+  playSong() {
+    if (!this.song) {
+      const song = new Audio(this.musicUrl);
+      song.loop = true;
+      song.volume = 0.6;
+      song.preload = 'auto';
+      this.song = song;
+      song.addEventListener(
+        'error',
+        () => {
+          if (this.song !== song) return; // sudah dihentikan / diganti
+          // file tidak ada / tidak bisa diputar → pakai melodi bawaan
+          this.songFailed = true;
+          this.song = null;
+          this.startSynth();
+        },
+        { once: true },
+      );
+    }
+    if (this.musicOn) this.song.play().catch(() => {});
+  }
+
+  startSynth() {
     clearInterval(this.timer);
     this.timer = setInterval(() => {
-      if (!this.musicOn || !this.ctx) return;
+      if (!this.musicOn || !this.ctx || document.hidden) return;
       const note = MELODY[this.step % MELODY.length];
       if (note) this.tone(note, 0.5, 'sine', 0.055);
       if (this.step % 8 === 0) this.tone(BASS[Math.floor(this.step / 8) % BASS.length] / 2, 1.6, 'triangle', 0.05);
@@ -67,10 +106,32 @@ export class AudioPlayer {
 
   setMusic(on) {
     this.musicOn = on;
+    if (!this.song) return;
+    if (on) this.song.play().catch(() => {});
+    else this.song.pause();
+  }
+
+  /** Hentikan suara saat tab/aplikasi ditinggalkan, lanjutkan saat kembali. */
+  handleVisibility() {
+    if (document.hidden) {
+      this.song?.pause();
+      this.ctx?.suspend?.();
+    } else {
+      this.ctx?.resume?.();
+      if (this.musicOn && this.song) this.song.play().catch(() => {});
+    }
   }
 
   destroy() {
+    document.removeEventListener('visibilitychange', this.handleVisibility);
     clearInterval(this.timer);
+    if (this.song) {
+      const song = this.song;
+      this.song = null;
+      song.pause();
+      song.removeAttribute('src');
+      song.load();
+    }
     this.ctx?.close?.();
     this.ctx = null;
   }

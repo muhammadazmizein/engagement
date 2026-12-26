@@ -17,6 +17,11 @@ export const INVITATION = {
   place: 'Kediaman Keluarga Gina',
   addressLines: ADDRESS_LINES,
   address: ADDRESS_LINES.join(', '),
+  /**
+   * Lagu latar: taruh file MP3 di public/music/ dengan nama ini.
+   * Jika file tidak ada, game memakai musik bawaan.
+   */
+  musicUrl: '/music/lagu.mp3',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-6.1261274%2C106.5336688', // titik lokasi acara
 };
 

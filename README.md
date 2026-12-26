@@ -18,6 +18,12 @@ npm run preview
 Semua nama, tanggal, alamat, link peta, durasi acara (untuk kalender), dan teks papan ada di
 **`src/data/invitation.js`**.
 
+## Lagu latar
+
+Taruh file MP3 di **`public/music/lagu.mp3`**, lalu commit & push. Lagu diputar berulang
+setelah tombol "Mulai perjalanan" ditekan dan bisa dimatikan lewat tombol ♪. Jika file belum ada,
+game memakai musik bawaan. Nama file bisa diubah lewat `musicUrl` di `src/data/invitation.js`.
+
 ## Struktur
 
 ```

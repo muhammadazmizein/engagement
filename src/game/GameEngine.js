@@ -1,4 +1,4 @@
-import { SIGNS } from '../data/invitation';
+import { INVITATION, SIGNS } from '../data/invitation';
 import { AudioPlayer } from './audio';
 import { BOTTOM_SHARE, GIFT_SPOTS, HOUSE_X, PHYSICS, START_X, VIEW_HEIGHT, VIEW_MIN_H, VIEW_MIN_W, WORLD_WIDTH } from './constants';
 import { clamp, resolveLanding } from './physics';
@@ -35,7 +35,7 @@ export class GameEngine {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.callbacks = callbacks;
-    this.audio = new AudioPlayer();
+    this.audio = new AudioPlayer(INVITATION.musicUrl);
     this.keys = { left: 0, right: 0 };
     this.jumpQueued = false;
     this.timeouts = new Set();

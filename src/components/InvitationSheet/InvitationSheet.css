@@ -1,93 +1,89 @@
+/* Lapisan gelap; padding atas memberi ruang untuk tombol HUD di kanan atas. */
 .sheet-backdrop {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: linear-gradient(to top, rgba(40, 30, 50, 0.45), rgba(40, 30, 50, 0.08));
+  padding-top: calc(62px + var(--safe-top));
+  overflow: hidden;
+  background: linear-gradient(to top, rgba(40, 30, 50, 0.5), rgba(40, 30, 50, 0.1));
   animation: sheet-fade 0.5s ease-out;
 }
+
+/* HP potret: kartu menempel di bawah. Bawahnya diberi ruang untuk badge Netlify. */
 .sheet {
-  position: relative;
   width: 100%;
   max-width: 520px;
-  max-height: 88dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 14px 22px calc(22px + var(--safe-bottom) + var(--badge-space));
-  border-radius: 30px 30px 0 0;
+  padding: 18px 20px calc(12px + var(--safe-bottom) + var(--badge-space));
+  border-radius: 28px 28px 0 0;
   background: var(--paper) var(--grain);
   box-shadow: 0 -20px 60px rgba(20, 20, 40, 0.3);
   text-align: center;
+  transform-origin: bottom center;
   animation: sheet-up 0.7s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
-.sheet__handle {
-  display: block;
-  width: 44px;
-  height: 5px;
-  margin: 0 auto 14px;
-  border-radius: 5px;
-  background: rgba(35, 58, 46, 0.18);
-}
+
 .sheet__tag {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--green);
 }
 .sheet__names {
-  margin: 8px 0 2px;
+  margin: 6px 0 2px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: clamp(28px, 8vw, 38px);
-  line-height: 1.12;
+  font-size: clamp(23px, 6.6vw, 32px);
+  line-height: 1.15;
 }
 .sheet__amp {
-  font-size: 0.7em;
   color: var(--red);
 }
 .sheet__sub {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
+  font-size: 14px;
   color: var(--mute);
 }
 
+/* hitung mundur */
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 0 0 16px;
+  gap: 6px;
+  margin: 0 0 12px;
 }
 .countdown__cell {
-  padding: 10px 4px 8px;
-  border-radius: 16px;
+  padding: 7px 2px 5px;
+  border-radius: 14px;
   background: #fff;
   box-shadow: inset 0 0 0 1px rgba(160, 130, 80, 0.15);
 }
 .countdown__cell strong {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(24px, 7vw, 30px);
+  font-size: clamp(21px, 6.2vw, 27px);
   font-weight: 900;
   line-height: 1.1;
   color: var(--red);
   font-variant-numeric: tabular-nums;
 }
 .countdown__cell span {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--mute);
 }
 .countdown__done {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--red);
 }
 
+/* detail acara */
 .sheet__details {
   display: grid;
   gap: 8px;
@@ -100,18 +96,20 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 18px;
+  padding: 9px 12px;
+  border-radius: 16px;
   background: var(--paper-2);
 }
-.sheet__details small {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--green);
-}
 .sheet__details strong {
-  font-size: 16px;
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sheet__muted {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #3e5446;
 }
 .sheet__line {
   display: block;
@@ -120,113 +118,112 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   background: #fff;
   color: var(--red);
-  font-size: 19px;
+  font-size: 18px;
 }
 .sheet__gifts {
-  margin: 14px 0 0;
-  font-size: 14.5px;
+  margin: 10px 0 0;
+  font-size: 13px;
   color: var(--mute);
 }
 
+/* tombol */
 .sheet__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 16px;
-}
-.sheet__primary,
-.sheet__replay {
-  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
 }
 .sheet__actions .btn {
-  padding: 12px 14px;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px 6px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.sheet__replay {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 2px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+.sheet__replay svg {
+  font-size: 1.1em;
 }
 
 /* Layar besar: kartu di tengah */
-@media (min-width: 700px) and (min-height: 640px) {
+@media (min-width: 700px) and (min-height: 600px) {
   .sheet-backdrop {
     align-items: center;
-    padding: 24px;
+    padding-bottom: 24px;
   }
   .sheet {
-    border-radius: 30px;
-    padding: 26px 30px 24px;
-  }
-  .sheet__handle {
-    display: none;
+    max-width: 480px;
+    padding: 26px 30px 22px;
+    border-radius: 28px;
+    transform-origin: center;
   }
 }
 
-/* HP lanskap: dua kolom agar muat tanpa banyak menggulir */
+/* HP lanskap: dua kolom, alamat dalam satu paragraf, semua tombol satu baris */
 @media (max-height: 480px) and (orientation: landscape) {
   .sheet-backdrop {
-    align-items: flex-end;
+    padding-top: calc(54px + var(--safe-top));
   }
   .sheet {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 1fr 1.15fr;
     align-items: center;
-    gap: 0 22px;
-    max-width: 820px;
-    max-height: calc(100dvh - 64px - var(--safe-top));
-    padding: 10px 22px calc(14px + var(--safe-bottom) + var(--badge-space));
-    padding-right: calc(22px + var(--safe-right));
-  }
-  .sheet__handle {
-    grid-column: 1 / -1;
-    margin-bottom: 6px;
+    gap: 0 20px;
+    max-width: 860px;
+    padding: 14px calc(20px + var(--safe-right)) calc(10px + var(--safe-bottom) + var(--badge-space))
+      calc(20px + var(--safe-left));
   }
   .sheet__names {
-    font-size: 28px;
+    font-size: 24px;
+  }
+  .sheet__sub,
+  .countdown {
+    margin-bottom: 0;
   }
   .sheet__sub {
     margin-bottom: 10px;
   }
-  .countdown {
-    margin: 0;
+  .sheet__line {
+    display: inline;
+    white-space: nowrap;
   }
-  .countdown__cell strong {
-    font-size: 22px;
-  }
-  .sheet__details {
-    gap: 6px;
-  }
-  .sheet__details li {
-    padding: 5px 12px;
-  }
-  .sheet__details strong {
-    font-size: 14.5px;
-  }
-  .sheet__icon {
-    width: 32px;
-    height: 32px;
+  .sheet__line + .sheet__line::before {
+    content: ', ';
   }
   .sheet__gifts {
     margin-top: 6px;
   }
-  .sheet__gifts {
-    font-size: 13px;
-  }
   .sheet__actions {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr 1fr auto;
     margin-top: 8px;
-    gap: 8px;
-  }
-  .sheet__primary {
-    grid-column: auto;
   }
   .sheet__actions .btn {
     min-height: 42px;
-    padding: 6px 10px;
-    font-size: 14.5px;
+    font-size: 14px;
   }
-  .sheet__actions .sheet__replay {
-    min-height: 32px;
+  .sheet__replay {
+    grid-column: auto;
+    padding: 0 6px;
+    font-size: 14px;
   }
 }
 
